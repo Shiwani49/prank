@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Scan...</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #00ff66;
+        font-family: Consolas, monospace;
+        padding: 30px;
+        overflow: hidden;
+      }
+
+      #terminal {
+        white-space: pre-line;
+        font-size: 18px;
+      }
+
+      .cursor {
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      #prank {
+        display: none;
+        text-align: center;
+        margin-top: 80px;
+        color: white;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="terminal"></div>
+
+    <div id="prank">
+      <h1>😂 GOT YOU!</h1>
+      <h2>Your phone is perfectly safe.</h2>
+      <p>You just fell for a harmless prank.</p>
+
+      <button onclick="location.reload()">Run Again</button>
+    </div>
+
+    <script>
+      const lines = [
+        "> Connecting to secure server...",
+        "> Establishing encrypted tunnel...",
+        "> Device detected...",
+        "> Reading system information...",
+        "> Scanning photos...",
+        "> Searching memes...",
+        "> ERROR...",
+        "> Too many embarrassing selfies found 😂",
+        "",
+        "> Just kidding...",
+      ];
+
+      let i = 0;
+      const terminal = document.getElementById("terminal");
+
+      function typeLine() {
+        if (i < lines.length) {
+          terminal.innerHTML += lines[i] + "<br>";
+          i++;
+          setTimeout(typeLine, 700);
+        } else {
+          setTimeout(() => {
+            document.getElementById("terminal").style.display = "none";
+            document.getElementById("prank").style.display = "block";
+          }, 1500);
+        }
+      }
+
+      typeLine();
+    </script>
+  </body>
+</html>
